@@ -1,0 +1,44 @@
+{
+  "questions": [
+    {
+      "question": "What is the name of the book mentioned in the transcript?",
+      "A": "The 5am Club",
+      "B": "Elevate Your Life",
+      "C": "Own Your Morning",
+      "D": "Leadership Secrets",
+      "correct": "A"
+    },
+    {
+      "question": "According to Robin Sharma, what is the most important part of your day?",
+      "A": "The early morning hours",
+      "B": "Late afternoon",
+      "C": "Midday",
+      "D": "Evening",
+      "correct": "A"
+    },
+    {
+      "question": "Who taught the main characters about being a leader and having a meaningful life?",
+      "A": "Robin Sharma",
+      "B": "The entrepreneur's mother",
+      "C": "A billionaire",
+      "D": "The speaker at the conference",
+      "correct": "D"
+    },
+    {
+      "question": "What is referred to as the 'Victory Hour' in the book?",
+      "A": "From 5 o'clock to 6am",
+      "B": "Midnight to 1am",
+      "C": "3pm to 4pm",
+      "D": "8am to 9am",
+      "correct": "A"
+    },
+    {
+      "question": "What did the entrepreneur consider doing before attending the personal development conference?",
+      "A": "Swallowing sleeping pills",
+      "B": "Going on a vacation",
+      "C": "Working overtime",
+      "D": "Starting a new business",
+      "correct": "A"
+    }
+  ]
+}
