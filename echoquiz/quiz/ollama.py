@@ -1,16 +1,19 @@
 import requests
 import json
 
+
 # =========================================================
 # 🤖 STEP 3 — LLM (Ollama quiz generation)
 # =========================================================
-def generate_quiz_with_ollama(transcript, num_questions=5):
+def generate_quiz_with_ollama(
+    transcript, num_questions=5, ollama_model="qwen2.5-coder:7b"
+):
     """
     Send transcript to local Ollama model and get structured MCQs.
     """
 
     prompt = f"""
-You are a system that outputs ONLY valid JSON. Make a list of questions to test the user on the transcribed text. The questions should be multiple-choice and cover the key ideas.
+You are a system that outputs ONLY valid JSON. Make a list of {num_questions} questions to test the user on the transcribed text. The questions should be multiple-choice and cover the key ideas.
 
 STRICT RULES:
 - Output ONLY raw JSON
@@ -41,14 +44,16 @@ Transcript:
 
     response = requests.post(
         "http://localhost:11434/api/generate",
-        json={
-            "model": "qwen2.5-coder:7b",
-            "prompt": prompt,
-            "stream": False
-        }
+        json={"model": ollama_model, "prompt": prompt, "stream": False},
     )
 
-    output = response.json()["response"]
+    output = response.json()["response"].strip()
+
+    # Strip markdown code blocks if present
+    if output.startswith("```"):
+        output = output.split("\n", 1)[-1]
+        output = output.rsplit("```", 1)[0]
+        output = output.strip()
 
     # Try parsing JSON safely
     try:
