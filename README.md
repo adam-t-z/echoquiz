@@ -34,6 +34,10 @@ flowchart LR
 ```bash id="uv1"
 curl -Ls https://astral.sh/uv/install.sh | sh 
 ```
+or using pip
+```bash
+pip install uv
+```
 
 ---
 
@@ -59,6 +63,8 @@ uv sync
 
 Install:
 [https://ollama.com](https://ollama.com)
+
+> **Important:** Need GPU to run models locally***
 
 Run Ollama (default port: **11434**):
 
@@ -161,3 +167,4 @@ Example:
 * make it modular
 * persistent storage (SQLite)
 * Unit testing
+* Cloud LLM Providers instead of only ollama
