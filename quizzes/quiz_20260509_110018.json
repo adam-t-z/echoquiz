@@ -1,0 +1,44 @@
+{
+  "questions": [
+    {
+      "question": "What is the central theme of 'The 5am Club'?",
+      "A": "The importance of waking up early to improve productivity",
+      "B": "The history of famous entrepreneurs",
+      "C": "Different methods for starting businesses",
+      "D": "The dangers of technology",
+      "correct": "A"
+    },
+    {
+      "question": "Which of the following is NOT a key figure mentioned in 'The 5am Club'?",
+      "A": "Robin Sharma",
+      "B": "Celebrated entrepreneurs",
+      "C": "Sports superstars",
+      "D": "Members of royalty",
+      "correct": "A"
+    },
+    {
+      "question": "What is the 'Victory Hour' according to Robin Sharma?",
+      "A": "The time between 5am and 6am",
+      "B": "The period when you have to give up ownership",
+      "C": "The early morning hours of solitude and serenity",
+      "D": "The day before a major business event",
+      "correct": "C"
+    },
+    {
+      "question": "What inspired the young entrepreneur in the 'Dangerous Deed' story?",
+      "A": "Her own inventions",
+      "B": "The ticket to a personal development conference",
+      "C": "Advice from her university professors",
+      "D": "A book about leadership",
+      "correct": "B"
+    },
+    {
+      "question": "What advice does the old and kind man in the 'Dangerous Deed' story give?",
+      "A": "To invest in better shoes",
+      "B": "To stop thinking about losing ownership",
+      "C": "To win by gathering things",
+      "D": "To become a giver rather than a taker",
+      "correct": "D"
+    }
+  ]
+}

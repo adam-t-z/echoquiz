@@ -56,9 +56,44 @@ Transcript:
         output = output.strip()
 
     # Try parsing JSON safely
-    try:
-        quiz = json.loads(output)
-    except json.JSONDecodeError:
+    quiz = _try_parse_json(output)
+    if quiz is None:
         raise Exception("LLM did not return valid JSON:\n" + output)
 
     return quiz
+
+
+def _try_parse_json(text: str):
+    """Attempt to parse JSON with common LLM output cleanup."""
+    for attempt in [text, _clean_json(text), _extract_json(text)]:
+        if attempt is None:
+            continue
+        try:
+            return json.loads(attempt)
+        except json.JSONDecodeError:
+            continue
+    return None
+
+
+def _clean_json(text: str) -> str | None:
+    """Remove trailing commas before ] or } — the most common LLM JSON mistake."""
+    import re
+
+    cleaned = re.sub(r",\s*([}\]])", r"\1", text)
+    return cleaned if cleaned != text else None
+
+
+def _extract_json(text: str) -> str | None:
+    """Find the first JSON object or array in text via substring search."""
+    brace_pos = text.find("{")
+    if brace_pos == -1:
+        brace_pos = text.find("[")
+    if brace_pos == -1:
+        return None
+
+    # Walk backwards from the end to find the matching close
+    for end_pos in range(len(text) - 1, brace_pos - 1, -1):
+        if text[end_pos] in ("}", "]"):
+            candidate = text[brace_pos : end_pos + 1]
+            return candidate
+    return None
